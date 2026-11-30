@@ -21,3 +21,23 @@ On macOS or Linux, use `grep` instead of `findstr`:
 ```bash
 pip list | grep -E "streamlit|pandas|numpy|matplotlib|scipy"
 ```
+install streamlit
+```bash
+pip install streamlit
+```
+check whether installed Python env:
+```bash
+python -m streamlit --version
+```
+Output: Streamlit, version 1.67.0
+
+## Analysis data
+
+
+## VirVisualization
+
+
+```bash
+python -m pip install streamlit-folium
+python -m pip install folium  
+```
