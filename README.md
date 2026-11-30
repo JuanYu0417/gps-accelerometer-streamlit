@@ -34,7 +34,7 @@ Output: Streamlit, version 1.67.0
 ## Analysis data
 
 
-## VirVisualization
+## Virsualization
 
 
 ```bash
