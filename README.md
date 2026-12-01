@@ -32,7 +32,31 @@ python -m streamlit --version
 Output: Streamlit, version 1.67.0
 
 ## Analysis data
+1. Load data
 
+2. Explore acceleration data
+
+3. Choose best acceleration component
+
+4. Calculate sampling frequency
+
+5. Filter acceleration signal
+
+6. Step count (Peak Detection)
+
+7. Step count (FFT)
+
+8. PSD analysis
+
+9. GPS route analysis
+
+10. Distance calculation
+
+11. Average speed
+
+12. Step length
+
+13. Route visualization
 
 ## Virsualization
 
