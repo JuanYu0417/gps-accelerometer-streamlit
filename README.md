@@ -36,7 +36,7 @@ Output: Streamlit, version 1.67.0
 
 2. Explore acceleration data
 
-3. Choose best acceleration component
+3. Choose best acceleration component:Z
 
 4. Calculate sampling frequency
 
@@ -59,9 +59,15 @@ Output: Streamlit, version 1.67.0
 13. Route visualization
 
 ## Virsualization
-
-
 ```bash
 python -m pip install streamlit-folium
 python -m pip install folium  
 ```
+## Run
+```bash
+streamlit run app.py
+```
+
+## Peak Detection vs. FFT
+Step count was estimated using both Peak Detection and FFT analysis. The methods produced different results: **423** steps and **559** steps .  
+Further investigation showed that the walking pace changed during the recording, from slow walking to faster movement near the end. The global FFT assumes a constant cadence and therefore used the dominant high-frequency component for the entire recording, leading to an overestimation. Peak Detection, however, identifies individual step events directly from the filtered acceleration signal and is less sensitive to pace variations. Based on this analysis, the Peak Detection estimate of 423 steps is considered the more accurate result.
