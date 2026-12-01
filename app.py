@@ -2,12 +2,15 @@ import streamlit as st
 import pandas as pd
 import folium 
 from streamlit_folium import st_folium
-from sensor_data_module import (
-    load_data,
-    analyze,
-)
+from sensor_data_module import (analyze,)
 
-df_acc, df_gps = load_data()
+acc_url = "https://raw.githubusercontent.com/JuanYu0417/gps-accelerometer-streamlit/main/Data/Linear%20Accelerometer.csv"
+gps_url = "https://raw.githubusercontent.com/JuanYu0417/gps-accelerometer-streamlit/main/Data/Location.csv"
+
+df_acc = pd.read_csv(acc_url)
+
+df_gps = pd.read_csv(gps_url)
+
 results, df_gps, filtered = analyze(df_acc, df_gps)
 
 st.title('My journey analyzer')
@@ -15,9 +18,12 @@ st.title('My journey analyzer')
 #Print values
 st.write("Keskinopeus on :", df_gps['Speed (m/s)'].mean(),'m/s' )
 st.write("Kokonaismatka on :", df_gps['Distance (km)'].max(),'km' )
+st.write("Steppien määrä on :", results['steps_peak'] )
+st.write("keskiaskeleen pituus on :", results['step_length'],'m' )   
+st.write("Askemäärä FFT-menetelmällä on :", results['steps_fft'] )
 
 #draw line plot
-st.line_chart(df_gps, x = 'Time (s)', y = 'Distance (km)', y_label = 'Distance',x_label = 'Time')
+st.line_chart(df_gps, x = 'Time (s)', y = 'Distance (km)', y_label = 'Distance (km)',x_label = 'Time(s)')
 
 #Create a map where the center is at start_lat start_long and zoom level is defined
 start_lat = df_gps['Latitude (°)'].mean()
