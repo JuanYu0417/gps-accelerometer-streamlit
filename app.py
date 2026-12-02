@@ -17,15 +17,15 @@ results, df_gps, filtered = analyze(df_acc, df_gps)
 st.title('My journey analyzer')
 
 #Print values
-st.write("Keskinopeus on :", results['avg_speed'],'m/s' )
-st.write("Kokonaismatka on :", df_gps['Distance (km)'].max(),'km' )
-st.write("Steppien määrä on :", results['steps_peak'] )
-st.write("keskiaskeleen pituus on :", results['step_length'],'m' )   
-st.write("Askemäärä FFT-menetelmällä on :", results['steps_fft'] )
+st.write("Average speed:", results['avg_speed'],'m/s' )
+st.write("Total distance:", df_gps['total_distance'].max() / 1000,'km' )
+st.write("Step count (peak detection):", results['steps_peak'] )
+st.write("Average step length:", results['step_length'],'m' )
+st.write("Step count (FFT):", results['steps_fft'] )
 
 #draw line plot
 st.subheader('Distance over time')
-st.line_chart(df_gps, x = 'Time (s)', y = 'Distance (km)', y_label = 'Distance (km)',x_label = 'Time(s)')
+st.line_chart(df_gps, x = 'Time (s)', y = 'total_distance', y_label = 'Distance (m)',x_label = 'Time(s)')
 
 #draw filtered acceleration plot with detected steps
 st.subheader('Filtered acceleration')
