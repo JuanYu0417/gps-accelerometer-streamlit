@@ -69,5 +69,7 @@ streamlit run app.py
 ```
 
 ## Peak Detection vs. FFT
-Step count was estimated using both Peak Detection and FFT analysis. The methods produced different results: **423** steps and **559** steps .  
-Further investigation showed that the walking pace changed during the recording, from slow walking to faster movement near the end. The global FFT assumes a constant cadence and therefore used the dominant high-frequency component for the entire recording, leading to an overestimation. Peak Detection, however, identifies individual step events directly from the filtered acceleration signal and is less sensitive to pace variations. Based on this analysis, the Peak Detection estimate of 423 steps is considered the more accurate result.
+Step count was estimated using both Peak Detection and FFT analysis. The methods produced different results: **419** steps and **559** steps .  
+Further investigation showed that the walking pace changed during the recording, from slow walking to faster movement near the end. The global FFT assumes a constant cadence and therefore used the dominant high-frequency component for the entire recording, leading to an overestimation. Peak Detection, however, identifies individual step events directly from the filtered acceleration signal and is less sensitive to pace variations.   
+In analysis.ipynb, computing steps_fft_windowed with a 10-second non-overlapping window yielded **415** steps, closely matching the Peak Detection count.  
+Based on this analysis, the Peak Detection estimate of 423 steps is considered the more accurate result.

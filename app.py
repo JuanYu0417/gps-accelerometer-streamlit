@@ -17,7 +17,7 @@ results, df_gps, filtered = analyze(df_acc, df_gps)
 st.title('My journey analyzer')
 
 #Print values
-st.write("Keskinopeus on :", df_gps['Speed (m/s)'].mean(),'m/s' )
+st.write("Keskinopeus on :", results['avg_speed'],'m/s' )
 st.write("Kokonaismatka on :", df_gps['Distance (km)'].max(),'km' )
 st.write("Steppien määrä on :", results['steps_peak'] )
 st.write("keskiaskeleen pituus on :", results['step_length'],'m' )   
