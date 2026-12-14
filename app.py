@@ -17,11 +17,11 @@ results, df_gps, filtered = analyze(df_acc, df_gps)
 st.title('My journey analyzer')
 
 #Print values
-st.write("Average speed:", results['avg_speed'],'m/s' )
-st.write("Total distance:", df_gps['total_distance'].max() / 1000,'km' )
-st.write("Step count (peak detection):", results['steps_peak'] )
-st.write("Average step length:", results['step_length'],'m' )
-st.write("Step count (FFT):", results['steps_fft'] )
+st.write("Average speed:", f"{results['avg_speed']:.2f}", 'm/s')
+st.write("Total distance:", f"{df_gps['total_distance'].max() / 1000:.2f}", 'km')
+st.write("Step count (peak detection):", results['steps_peak'])
+st.write("Average step length:", f"{results['step_length']:.2f}", 'm')
+st.write("Step count (FFT):", f"{results['steps_fft']:.0f}")
 
 #draw line plot
 st.subheader('Distance over time')
